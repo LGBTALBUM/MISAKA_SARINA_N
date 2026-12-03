@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getResolvedReleases } from '../../utils/musicCatalogue';
 import type { ResolvedMusicRelease } from '../../utils/musicCatalogue';
 import { resolveMusicCover } from '../../utils/musicCover';
+import { lyricsPath } from '../../data/musicLyrics';
 import { getLyricsForRelease } from '../../utils/musicLyrics';
 
 export function getStaticPaths() {
@@ -15,6 +16,7 @@ export function getStaticPaths() {
 const { release } = Astro.props as { release: ResolvedMusicRelease };
 const lyrics = getLyricsForRelease(release);
 const isManualCatalogue = release.source?.label === 'Manual catalogue';
+const lyricLines = lyrics?.lines ?? lyrics?.excerpt;
 const hasPlatforms = release.platforms.length > 0;
 const hasQualityStatus = release.featuredCandidate || release.needsReview;
 const cover = resolveMusicCover(release, import.meta.env.BASE_URL);
@@ -87,7 +89,8 @@ const withBase = (path: string) => {
         <div class="lyrics-body">
           <span class="badge accent">{lyrics.status}</span>
           {lyrics.language && <small>{lyrics.language}</small>}
-          {lyrics.excerpt && <pre>{lyrics.excerpt.join('\n')}</pre>}
+          {lyricLines?.length ? <pre lang={lyrics.language}>{lyricLines.join('\n')}</pre> : null}
+          {lyricLines?.length ? <a href={withBase(lyricsPath(lyrics.id))} data-lyrics-label="song">Open lyrics page</a> : null}
           {lyrics.notes && <ul>{lyrics.notes.map((note) => <li>{note}</li>)}</ul>}
         </div>
       ) : (
