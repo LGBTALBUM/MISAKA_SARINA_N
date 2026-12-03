@@ -287,7 +287,12 @@ Rendered surfaces:
 /music/
 /music/:slug/
 /music/lyrics/
+/music/lyrics/:id/
 ```
+
+Each song has a stable ASCII `id`, an original-language title, and one editable source of truth. Store full text as `lines` and incomplete text as `excerpt`; keep empty strings between stanzas. Add an `album` key from `src/data/manager/lyricAlbums.json` and a 1-based `track` for album songs. Preserve genuinely different text in `variants` or, for a separately titled adaptation, in another entry linked through `related`. Set `provisionalTitle` when the opening line is used in place of an unconfirmed title.
+
+Use exact title aliases or explicit `releaseSlugs` to connect a work to catalogue pages. Do not strip version labels to make a match, or attach vocal lyrics to instrumental / karaoke pages. Source only lyrics supplied for publication by the creator; external tracklists are for metadata verification, not lyric transcription.
 
 Allowed lyric status values:
 
@@ -296,7 +301,7 @@ Allowed lyric status values:
 - `pending`
 - `instrumental`
 
-Use `complete` only after creator-side verification. Do not scrape or invent lyrics. If only fragments are verified, keep the entry as `partial`.
+Use `complete` for a complete creator-supplied text. If the submitted file is explicitly abridged or the ending is missing, use `partial`; do not fill gaps or rewrite. The public pages omit LRC timestamps so they do not imply synchronisation with a different recording. Run `npm run build` and then `npm run test:lyrics` before publishing.
 
 ## Manager JSON layer
 

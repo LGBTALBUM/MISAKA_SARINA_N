@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lyricAlbums, lyricsByTitle, lyricsPath, type LyricsEntry } from '../../../data/musicLyrics';
+import { getSortedReleases } from '../../../utils/musicCatalogue';
+import { getLyricsForRelease } from '../../../utils/musicLyrics';
+
+export function getStaticPaths() {
+  const releases = getSortedReleases();
+  return lyricsByTitle
+    .filter((entry) => entry.lines?.length || entry.excerpt?.length)
+    .map((entry) => {
+      const matched = releases.filter((release) => getLyricsForRelease(release)?.id === entry.id);
+      const release = matched.find((item) => item.source?.label !== 'Manual catalogue') ?? matched[0];
+      return { params: { id: entry.id }, props: { entry, releaseSlug: release?.slug } };
+    });
+}
+
+const { entry, releaseSlug } = Astro.props as { entry: LyricsEntry; releaseSlug?: string };
+const album = entry.album ? lyricAlbums[entry.album] : undefined;
+const related = (entry.related ?? []).flatMap((id) =>
+  lyricsByTitle.filter((item) => item.id === id && (item.lines?.length || item.excerpt?.length)));
+const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.replace(/^\/+/, '')}`;
+---
+
+<BaseLayout title={`${entry.title} | Lyrics`} description={`Lyrics archive for ${entry.title} by Misaka Sarina.`}>
+  <article class="section card lyric-sheet">
+    <header>
+      <p class="eyebrow"><a href={`${withBase('/music/lyrics/')}${entry.album ? `#${entry.album}` : '#other-songs'}`} data-lyrics-label="archive">Lyrics archive</a></p>
+      <h1 class="title" lang={entry.language}>{entry.title}</h1>
+      {album && <p class="meta">{album.title} · {album.year} · #{String(entry.track ?? 0).padStart(2, '0')}</p>}
+      {entry.provisionalTitle && <p class="meta" data-lyrics-label="provisional">Listed by first line</p>}
+      {entry.status === 'partial' && <p class="meta" data-lyrics-label="notice">Excerpt only. The source does not provide a verified full lyric.</p>}
+    </header>
+    <pre class="lyric-text" lang={entry.language}>{(entry.lines ?? entry.excerpt ?? []).join('\n')}</pre>
+    {entry.variants?.map((variant) => (
+      <details>
+        <summary>{variant.label}</summary>
+        <pre class="lyric-text" lang={entry.language}>{variant.lines.join('\n')}</pre>
+      </details>
+    ))}
+    {entry.notes?.length ? <ul class="meta">{entry.notes.map((note) => <li>{note}</li>)}</ul> : null}
+    {related.length > 0 && (
+      <section class="related">
+        <h2 data-lyrics-label="related">Related lyrics</h2>
+        <ul>{related.map((item) => <li><a href={withBase(lyricsPath(item.id))}>{item.title}</a></li>)}</ul>
+      </section>
+    )}
+    {releaseSlug && <a class="button" href={withBase(`/music/${releaseSlug}/`)} data-lyrics-label="release">Open the release page</a>}
+  </article>
+</BaseLayout>
+
+<style>
+  .lyric-sheet { max-width: 800px; margin-inline: auto; padding: clamp(22px, 6vw, 54px); }
+  .title { overflow-wrap: anywhere; }
+  .lyric-text { margin: 1.5rem 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.9; }
+  .meta { color: var(--soft); }
+  details, .related { margin-block: 1.25rem; }
+  summary { cursor: pointer; }
+  .related ul { padding-inline-start: 1.25rem; }
+  .eyebrow a, .related a { text-decoration: underline; text-underline-offset: .24em; }
+</style>

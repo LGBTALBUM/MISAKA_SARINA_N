@@ -2,14 +2,19 @@ import { lyricsByTitle, type LyricsEntry } from '../data/musicLyrics';
 import type { ResolvedMusicRelease } from './musicCatalogue';
 
 const normalize = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[()（）\[\]【】~～!！?？'".,，。:：\s-]+/g, '')
-    .trim();
+  value.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu, '');
 
-export const getLyricsForRelease = (release: ResolvedMusicRelease): LyricsEntry | undefined => {
-  const releaseTitle = normalize(release.title);
-  return lyricsByTitle.find((entry) => releaseTitle.includes(normalize(entry.title)) || normalize(entry.title).includes(releaseTitle));
+// Require an explicit match. Substring matching mixes similarly named songs
+// and leaks vocal lyrics into instrumental releases.
+export const getLyricsForRelease = (release: Pick<ResolvedMusicRelease, 'slug' | 'title' | 'type'>): LyricsEntry | undefined => {
+  if (release.type === 'profile' || release.type === 'album' || release.type === 'ep') return undefined;
+  if (/\b(?:instrumental|karaoke)\b|伴奏|純音樂|纯音乐/i.test(`${release.title} ${release.slug}`)) return undefined;
+  const explicit = lyricsByTitle.find((entry) => entry.releaseSlugs?.includes(release.slug));
+  if (explicit) return explicit;
+  const title = normalize(release.title);
+  if (!title) return undefined;
+  return lyricsByTitle.find((entry) =>
+    !entry.provisionalTitle && [entry.title, ...(entry.aliases ?? [])].some((name) => normalize(name) === title));
 };
 
 export const getLyricsStats = (releases: ResolvedMusicRelease[]) => {
