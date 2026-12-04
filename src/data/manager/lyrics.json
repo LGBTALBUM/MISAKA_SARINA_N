@@ -459,11 +459,11 @@
   {
     "id": "where-did-she-go",
     "title": "她不知道到哪裡去了",
-    "status": "partial",
+    "status": "complete",
     "language": "zh-Hant",
     "album": "little-ying",
     "track": 1,
-    "excerpt": [
+    "lines": [
       "她不知道到哪裡去了",
       "莫名其妙就這樣消失了",
       "她也許正在哪個地方",
@@ -519,11 +519,11 @@
   {
     "id": "twintails",
     "title": "TWINTAILS",
-    "status": "partial",
+    "status": "complete",
     "language": "zh-Hant",
     "album": "little-ying",
     "track": 2,
-    "excerpt": [
+    "lines": [
       "在雨中急急忙忙趕路好想回到家",
       "卻在人山人海的月台動彈不得",
       "一抬頭突然看見在門邊靜靜地沈思著的她",
@@ -613,11 +613,11 @@
   {
     "id": "platform",
     "title": "月台",
-    "status": "partial",
+    "status": "complete",
     "language": "zh-Hant",
     "album": "little-ying",
     "track": 4,
-    "excerpt": [
+    "lines": [
       "下次列車快來到",
       "下次列車快來到",
       "下次列車快來到 快來到",
@@ -2020,9 +2020,9 @@
   {
     "id": "the-long-road",
     "title": "長長的路",
-    "status": "partial",
+    "status": "complete",
     "language": "zh-Hant",
-    "excerpt": [
+    "lines": [
       "夢醒了",
       "嶄新一天",
       "迷茫",
