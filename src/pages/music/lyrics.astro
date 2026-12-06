@@ -3,11 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { lyricAlbums, lyricsByTitle, lyricsPath } from '../../data/musicLyrics';
 
 const published = lyricsByTitle.filter((entry) => entry.lines?.length || entry.excerpt?.length);
+const byId = new Map(published.map((entry) => [entry.id, entry]));
 const groups = Object.entries(lyricAlbums).map(([id, album]) => ({
   id, ...album,
-  songs: published.filter((entry) => entry.album === id).sort((a, b) => (a.track ?? 0) - (b.track ?? 0))
+  songs: album.trackIds
+    ? album.trackIds.flatMap((songId, index) => {
+        const song = byId.get(songId);
+        return song ? [{ ...song, track: index + 1 }] : [];
+      })
+    : published.filter((entry) => entry.album === id).sort((a, b) => (a.track ?? 0) - (b.track ?? 0))
 })).filter((group) => group.songs.length);
-const singles = published.filter((entry) => !entry.album).sort((a, b) => a.title.localeCompare(b.title, 'zh-Hant'));
+const groupedIds = new Set(groups.flatMap((group) => group.songs.map((song) => song.id)));
+const singles = published.filter((entry) => !groupedIds.has(entry.id)).sort((a, b) => a.title.localeCompare(b.title, 'zh-Hant'));
 const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.replace(/^\/+/, '')}`;
 ---
 

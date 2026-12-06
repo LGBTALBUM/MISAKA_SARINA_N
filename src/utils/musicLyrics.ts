@@ -14,7 +14,7 @@ export const getLyricsForRelease = (release: Pick<ResolvedMusicRelease, 'slug' |
   const title = normalize(release.title);
   if (!title) return undefined;
   return lyricsByTitle.find((entry) =>
-    !entry.provisionalTitle && [entry.title, ...(entry.aliases ?? [])].some((name) => normalize(name) === title));
+    !entry.provisionalTitle && !entry.releaseSlugsOnly && [entry.title, ...(entry.aliases ?? [])].some((name) => normalize(name) === title));
 };
 
 export const getLyricsStats = (releases: ResolvedMusicRelease[]) => {

@@ -69,3 +69,22 @@ test('generated site links the index, song pages, release pages and sitemap', ()
   assert.match(read('dist/music/lyrics/fireworks-in-the-sky/index.html'), /\/music\/lyrics\/it-wont-be-me\//);
   assert.ok(/<details(?:\s|>)/.test(read('dist/music/lyrics/after-the-rain/index.html')));
 });
+
+test('self-titled album links twelve stable lyrics in release order', () => {
+  const ordered = ['i-wanna', 'songs-from-the-past', 'tiny-room', 'whispers-in-the-midnight',
+    'moonlit-night', 'keep-going-anyway', 'so-sleepy-qaq', 'promise-under-the-blue-sky',
+    'paint', 'little-woods', 'kapok', 'my-sweetie-rotating-one'];
+  assert.deepEqual(albums['misaka-sarina'].trackIds, ordered);
+  assert.ok(ordered.every((id) => entries.find((entry) => entry.id === id)?.status === 'complete'));
+  const index = read('dist/music/lyrics/index.html');
+  const album = index.match(/<section[^>]*id="misaka-sarina"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.deepEqual(Array.from(album.matchAll(/<li\b[^>]*\bvalue="(\d+)"[^>]*>\s*<a\b[^>]*\bhref="\/music\/lyrics\/([^/]+)\//g),
+    ([, n, id]) => [Number(n), id]), ordered.map((id, i) => [i + 1, id]));
+  const littleYing = index.match(/<section[^>]*id="little-ying"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(littleYing, /\/music\/lyrics\/little-woods\//);
+  assert.match(read('dist/music/my-tiny-room/index.html'), /\/music\/lyrics\/tiny-room\//);
+  assert.match(read('dist/music/whispers-in-the-midnight-2/index.html'), /\/music\/lyrics\/whispers-in-the-midnight\//);
+  assert.doesNotMatch(read('dist/music/whispers-in-the-midnight/index.html'), /\/music\/lyrics\/whispers-in-the-midnight\//);
+  assert.match(read('dist/music/寫給妳的話-2/index.html'), /\/music\/lyrics\/words-for-you\//);
+  assert.doesNotMatch(read('dist/music/寫給妳的話/index.html'), /\/music\/lyrics\/words-for-you\//);
+});

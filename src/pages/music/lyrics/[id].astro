@@ -10,13 +10,16 @@ export function getStaticPaths() {
     .filter((entry) => entry.lines?.length || entry.excerpt?.length)
     .map((entry) => {
       const matched = releases.filter((release) => getLyricsForRelease(release)?.id === entry.id);
-      const release = matched.find((item) => item.source?.label !== 'Manual catalogue') ?? matched[0];
+      const release = matched.find((item) => entry.releaseSlugs?.includes(item.slug))
+        ?? matched.find((item) => item.source?.label !== 'Manual catalogue') ?? matched[0];
       return { params: { id: entry.id }, props: { entry, releaseSlug: release?.slug } };
     });
 }
 
 const { entry, releaseSlug } = Astro.props as { entry: LyricsEntry; releaseSlug?: string };
-const album = entry.album ? lyricAlbums[entry.album] : undefined;
+const albumId = entry.album ?? Object.keys(lyricAlbums).find((id) => lyricAlbums[id].trackIds?.includes(entry.id));
+const album = albumId ? lyricAlbums[albumId] : undefined;
+const track = entry.track ?? (album?.trackIds?.indexOf(entry.id) ?? -1) + 1;
 const related = (entry.related ?? []).flatMap((id) =>
   lyricsByTitle.filter((item) => item.id === id && (item.lines?.length || item.excerpt?.length)));
 const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.replace(/^\/+/, '')}`;
@@ -25,9 +28,9 @@ const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '
 <BaseLayout title={`${entry.title} | Lyrics`} description={`Lyrics archive for ${entry.title} by Misaka Sarina.`}>
   <article class="section card lyric-sheet">
     <header>
-      <p class="eyebrow"><a href={`${withBase('/music/lyrics/')}${entry.album ? `#${entry.album}` : '#other-songs'}`} data-lyrics-label="archive">Lyrics archive</a></p>
+      <p class="eyebrow"><a href={`${withBase('/music/lyrics/')}${albumId ? `#${albumId}` : '#other-songs'}`} data-lyrics-label="archive">Lyrics archive</a></p>
       <h1 class="title" lang={entry.language}>{entry.title}</h1>
-      {album && <p class="meta">{album.title} · {album.year} · #{String(entry.track ?? 0).padStart(2, '0')}</p>}
+      {album && <p class="meta">{album.title} · {album.year} · #{String(track).padStart(2, '0')}</p>}
       {entry.provisionalTitle && <p class="meta" data-lyrics-label="provisional">Listed by first line</p>}
       {entry.status === 'partial' && <p class="meta" data-lyrics-label="notice">Excerpt only. The source does not provide a verified full lyric.</p>}
     </header>
