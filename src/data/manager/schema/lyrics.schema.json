@@ -60,6 +60,9 @@
         },
         "uniqueItems": true
       },
+      "releaseSlugsOnly": {
+        "type": "boolean"
+      },
       "releaseSlugs": {
         "type": "array",
         "items": {
