@@ -78,7 +78,7 @@ test('self-titled album links twelve stable lyrics in release order', () => {
   assert.ok(ordered.every((id) => entries.find((entry) => entry.id === id)?.status === 'complete'));
   const index = read('dist/music/lyrics/index.html');
   const album = index.match(/<section[^>]*id="misaka-sarina"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.deepEqual(Array.from(album.matchAll(/<li value="(\d+)">\s*<a href="\/music\/lyrics\/([^/]+)\//g),
+  assert.deepEqual(Array.from(album.matchAll(/<li\b[^>]*\bvalue="(\d+)"[^>]*>\s*<a\b[^>]*\bhref="\/music\/lyrics\/([^/]+)\//g),
     ([, n, id]) => [Number(n), id]), ordered.map((id, i) => [i + 1, id]));
   const littleYing = index.match(/<section[^>]*id="little-ying"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.match(littleYing, /\/music\/lyrics\/little-woods\//);
