@@ -12,6 +12,7 @@ export type LyricsEntry = {
   track?: number;
   aliases?: string[];
   releaseSlugs?: string[];
+  releaseSlugsOnly?: boolean;
   related?: string[];
   provisionalTitle?: boolean;
   lines?: string[];
@@ -21,5 +22,5 @@ export type LyricsEntry = {
 };
 
 export const lyricsByTitle = managerLyrics as LyricsEntry[];
-export const lyricAlbums: Record<string, { title: string; year: number; reference: string }> = managerAlbums;
+export const lyricAlbums: Record<string, { title: string; year: number; reference: string; trackIds?: string[] }> = managerAlbums;
 export const lyricsPath = (id: string) => `/music/lyrics/${id}/`;
