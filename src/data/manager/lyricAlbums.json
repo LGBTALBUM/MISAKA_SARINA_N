@@ -18,5 +18,24 @@
     "title": "虹灣海",
     "year": 2025,
     "reference": "https://music.amazon.in/albums/B0G2YHW4PX"
+  },
+  "misaka-sarina": {
+    "title": "Misaka Sarina",
+    "year": 2025,
+    "reference": "https://music.apple.com/us/album/misaka-sarina/1863516772",
+    "trackIds": [
+      "i-wanna",
+      "songs-from-the-past",
+      "tiny-room",
+      "whispers-in-the-midnight",
+      "moonlit-night",
+      "keep-going-anyway",
+      "so-sleepy-qaq",
+      "promise-under-the-blue-sky",
+      "paint",
+      "little-woods",
+      "kapok",
+      "my-sweetie-rotating-one"
+    ]
   }
 }
