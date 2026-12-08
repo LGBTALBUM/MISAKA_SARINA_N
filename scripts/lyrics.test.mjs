@@ -88,3 +88,27 @@ test('self-titled album links twelve stable lyrics in release order', () => {
   assert.match(read('dist/music/寫給妳的話-2/index.html'), /\/music\/lyrics\/words-for-you\//);
   assert.doesNotMatch(read('dist/music/寫給妳的話/index.html'), /\/music\/lyrics\/words-for-you\//);
 });
+
+test('Hey EP and MS:24-25 preserve released numbering without dead lyrics links', () => {
+  const index = read('dist/music/lyrics/index.html');
+  const section = (id) => index.match(new RegExp('<section[^>]*id="' + id + '"[^>]*>[\\s\\S]*?</section>'))?.[0] ?? '';
+  const slots = (id) => Array.from(section(id).matchAll(/<li\b[^>]*\bvalue="(\d+)"[^>]*>\s*(?:<a\b[^>]*href="\/music\/lyrics\/([^/]+)\/|<span\b[^>]*>)/g),
+    ([, n, lyricId]) => [Number(n), lyricId ?? null]);
+  const hey = ['moonlit-night', 'lost-and-confused', 'hey-i-am-back', null, null, null];
+  const ms = ['mango-by-my-feet', 'so-envious', 'sleepless-night', 'hello-across-the-screen',
+    'feeling-lost', 'let-us-build-a-dream', 'ste', 'why-i-hate-this-song', 'i-broke-my-lipstick-again',
+    'days-of-despair', 'the-long-road', 'kapok', 'night-dance-dream', 'kite-bridge', 'is-that-it',
+    'can-you-see-a-tree', 'spinning-in-circles', null];
+  for (const [id, expected] of [['hey-im-back', hey], ['ms24-25', ms]]) {
+    assert.ok(index.includes('href="#' + id + '"'));
+    assert.deepEqual(slots(id), expected.map((lyricId, i) => [i + 1, lyricId]));
+    assert.ok(expected.filter(Boolean).every((lyricId) => ids.has(lyricId)));
+  }
+  assert.equal((section('hey-im-back').match(/data-lyrics-label="instrumental"/g) ?? []).length, 3);
+  assert.equal((section('ms24-25').match(/data-lyrics-label="shared"/g) ?? []).length, 6);
+  assert.match(section('ms24-25'), /我的奇幻世界<\/span>\s*<small data-lyrics-label="pending"/);
+  assert.match(section('misaka-sarina'), /\/music\/lyrics\/moonlit-night\//);
+  assert.match(section('misaka-sarina'), /\/music\/lyrics\/kapok\//);
+  assert.match(read('dist/music/lyrics/hey-i-am-back/index.html'), /\/music\/lyrics\/#hey-im-back/);
+  assert.match(read('dist/music/lyrics/mango-by-my-feet/index.html'), /\/music\/lyrics\/#ms24-25/);
+});
