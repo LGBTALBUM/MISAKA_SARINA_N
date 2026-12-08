@@ -92,7 +92,7 @@ test('self-titled album links twelve stable lyrics in release order', () => {
 test('Hey EP and MS:24-25 preserve released numbering without dead lyrics links', () => {
   const index = read('dist/music/lyrics/index.html');
   const section = (id) => index.match(new RegExp('<section[^>]*id="' + id + '"[^>]*>[\\s\\S]*?</section>'))?.[0] ?? '';
-  const slots = (id) => Array.from(section(id).matchAll(/<li\b[^>]*\bvalue="(\d+)"[^>]*>\s*(?:<a\b[^>]*href="\/music\/lyrics\/([^/]+)\/|<span>)/g),
+  const slots = (id) => Array.from(section(id).matchAll(/<li\b[^>]*\bvalue="(\d+)"[^>]*>\s*(?:<a\b[^>]*href="\/music\/lyrics\/([^/]+)\/|<span\b[^>]*>)/g),
     ([, n, lyricId]) => [Number(n), lyricId ?? null]);
   const hey = ['moonlit-night', 'lost-and-confused', 'hey-i-am-back', null, null, null];
   const ms = ['mango-by-my-feet', 'so-envious', 'sleepless-night', 'hello-across-the-screen',
