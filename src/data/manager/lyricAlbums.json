@@ -37,5 +37,81 @@
       "kapok",
       "my-sweetie-rotating-one"
     ]
+  },
+  "hey-im-back": {
+    "title": "Hey~我回來了",
+    "year": 2022,
+    "reference": "https://s.awa.fm/album/9d1289abea8cba6d3499",
+    "tracks": [
+      "moonlit-night",
+      "lost-and-confused",
+      "hey-i-am-back",
+      {
+        "title": "月夜（帶我飛吧） (Off Vocal)",
+        "instrumental": true
+      },
+      {
+        "title": "迷茫的我 (Off Vocal)",
+        "instrumental": true
+      },
+      {
+        "title": "Hey~我回來了 (Off Vocal)",
+        "instrumental": true
+      }
+    ]
+  },
+  "ms24-25": {
+    "title": "MS:24-25",
+    "year": 2026,
+    "reference": "https://music.amazon.in/albums/B0GCNVT9ZF",
+    "tracks": [
+      {
+        "lyricId": "mango-by-my-feet",
+        "title": "腳邊的芒果 (2025 Remix)",
+        "sharedLyrics": true
+      },
+      "so-envious",
+      "sleepless-night",
+      {
+        "lyricId": "hello-across-the-screen",
+        "title": "Hello~ (2025 Remix)",
+        "sharedLyrics": true
+      },
+      {
+        "lyricId": "feeling-lost",
+        "title": "失落著 (2025 Remix)",
+        "sharedLyrics": true
+      },
+      "let-us-build-a-dream",
+      {
+        "lyricId": "ste",
+        "title": "STE (2025 Remix)",
+        "sharedLyrics": true
+      },
+      "why-i-hate-this-song",
+      {
+        "lyricId": "i-broke-my-lipstick-again",
+        "title": "I Broke My Lipstick Again"
+      },
+      {
+        "lyricId": "days-of-despair",
+        "title": "返潮天 (2025 Remix)",
+        "sharedLyrics": true
+      },
+      {
+        "lyricId": "the-long-road",
+        "title": "長長的路 (2025 Remix)",
+        "sharedLyrics": true
+      },
+      "kapok",
+      "night-dance-dream",
+      "kite-bridge",
+      "is-that-it",
+      "can-you-see-a-tree",
+      "spinning-in-circles",
+      {
+        "title": "我的奇幻世界"
+      }
+    ]
   }
 }

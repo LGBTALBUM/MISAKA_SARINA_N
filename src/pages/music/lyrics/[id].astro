@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { lyricAlbums, lyricsByTitle, lyricsPath, type LyricsEntry } from '../../../data/musicLyrics';
+import { findLyricAlbum, lyricAlbums, lyricsByTitle, lyricsPath, type LyricsEntry } from '../../../data/musicLyrics';
 import { getSortedReleases } from '../../../utils/musicCatalogue';
 import { getLyricsForRelease } from '../../../utils/musicLyrics';
 
@@ -17,9 +17,10 @@ export function getStaticPaths() {
 }
 
 const { entry, releaseSlug } = Astro.props as { entry: LyricsEntry; releaseSlug?: string };
-const albumId = entry.album ?? Object.keys(lyricAlbums).find((id) => lyricAlbums[id].trackIds?.includes(entry.id));
+const membership = findLyricAlbum(entry);
+const albumId = membership?.id;
 const album = albumId ? lyricAlbums[albumId] : undefined;
-const track = entry.track ?? (album?.trackIds?.indexOf(entry.id) ?? -1) + 1;
+const track = membership?.track;
 const related = (entry.related ?? []).flatMap((id) =>
   lyricsByTitle.filter((item) => item.id === id && (item.lines?.length || item.excerpt?.length)));
 const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.replace(/^\/+/, '')}`;

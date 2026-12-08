@@ -22,5 +22,20 @@ export type LyricsEntry = {
 };
 
 export const lyricsByTitle = managerLyrics as LyricsEntry[];
-export const lyricAlbums: Record<string, { title: string; year: number; reference: string; trackIds?: string[] }> = managerAlbums;
+type AlbumSlot = { title?: string; lyricId?: string; instrumental?: boolean; sharedLyrics?: boolean };
+type AlbumTrack = string | (AlbumSlot & { title: string });
+type LyricAlbum = { title: string; year: number; reference: string; trackIds?: string[]; tracks?: AlbumTrack[] };
+export const lyricAlbums: Record<string, LyricAlbum> = managerAlbums;
+
+export const albumSlots = (album: LyricAlbum): AlbumSlot[] => (album.tracks ?? album.trackIds ?? [])
+  .map((track) => typeof track === 'string' ? { lyricId: track } : track);
+
+export const findLyricAlbum = (entry: LyricsEntry) => {
+  if (entry.album) return { id: entry.album, track: entry.track };
+  for (const [id, album] of Object.entries(lyricAlbums)) {
+    const index = albumSlots(album).findIndex((slot) => slot.lyricId === entry.id);
+    if (index >= 0) return { id, track: index + 1 };
+  }
+  return undefined;
+};
 export const lyricsPath = (id: string) => `/music/lyrics/${id}/`;

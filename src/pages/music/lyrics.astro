@@ -1,19 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { lyricAlbums, lyricsByTitle, lyricsPath } from '../../data/musicLyrics';
+import { albumSlots, lyricAlbums, lyricsByTitle, lyricsPath } from '../../data/musicLyrics';
 
 const published = lyricsByTitle.filter((entry) => entry.lines?.length || entry.excerpt?.length);
 const byId = new Map(published.map((entry) => [entry.id, entry]));
 const groups = Object.entries(lyricAlbums).map(([id, album]) => ({
   id, ...album,
-  songs: album.trackIds
-    ? album.trackIds.flatMap((songId, index) => {
-        const song = byId.get(songId);
-        return song ? [{ ...song, track: index + 1 }] : [];
+  songs: album.tracks || album.trackIds
+    ? albumSlots(album).flatMap((slot, index) => {
+        const song = slot.lyricId ? byId.get(slot.lyricId) : undefined;
+        const title = slot.title ?? song?.title;
+        return title ? [{ song, title, track: index + 1,
+          instrumental: slot.instrumental, sharedLyrics: slot.sharedLyrics }] : [];
       })
-    : published.filter((entry) => entry.album === id).sort((a, b) => (a.track ?? 0) - (b.track ?? 0))
-})).filter((group) => group.songs.length);
-const groupedIds = new Set(groups.flatMap((group) => group.songs.map((song) => song.id)));
+    : published.filter((entry) => entry.album === id)
+        .sort((a, b) => (a.track ?? 0) - (b.track ?? 0))
+        .map((song) => ({ song, title: song.title, track: song.track,
+          instrumental: false, sharedLyrics: false }))
+})).filter((group) => group.songs.length).sort((a, b) => a.year - b.year);
+const groupedIds = new Set(groups.flatMap((group) => group.songs.flatMap(({ song }) => song ? [song.id] : [])));
 const singles = published.filter((entry) => !groupedIds.has(entry.id)).sort((a, b) => a.title.localeCompare(b.title, 'zh-Hant'));
 const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.replace(/^\/+/, '')}`;
 ---
@@ -33,9 +38,13 @@ const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '
       <p class="eyebrow">{group.year}</p>
       <h2>{group.title}</h2>
       <ol class="entries">
-        {group.songs.map((song) => (
-          <li value={song.track}><a href={withBase(lyricsPath(song.id))}>{song.title}</a>
-            {song.status === 'partial' && <small data-lyrics-label="partial">Excerpt</small>}
+        {group.songs.map(({ song, title, track, instrumental, sharedLyrics }) => (
+          <li value={track}>{song ? <a href={withBase(lyricsPath(song.id))}>{title}</a> : <span>{title}</span>}
+            {song?.status === 'partial' && <small data-lyrics-label="partial">Excerpt</small>}
+            {song && sharedLyrics && <small data-lyrics-label="shared">Song lyrics</small>}
+            {!song && <small data-lyrics-label={instrumental ? 'instrumental' : 'pending'}>
+              {instrumental ? 'Instrumental' : 'Lyrics not yet available'}
+            </small>}
           </li>
         ))}
       </ol>
@@ -61,7 +70,7 @@ const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, '
   .lyrics-header a, .entries a { text-decoration: underline; text-underline-offset: .24em; }
   .lyrics-group { scroll-margin-top: 7rem; }
   .entries { padding-inline-start: 1.45em; columns: 2 240px; }
-  .entries li { break-inside: avoid; padding: .42em .6em .42em 0; }
+  .entries li { break-inside: avoid; overflow-wrap: anywhere; padding: .42em .6em .42em 0; }
   .singles { list-style: none; padding-inline-start: 0; }
   small { color: var(--soft); display: inline-block; margin-inline-start: .65em; }
 </style>
