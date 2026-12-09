@@ -1,1 +1,45 @@
-[]
+[
+  {
+    "title": "巧克力小屋 (Miku Ver)",
+    "slug": "chocolate-house-miku",
+    "releaseDate": "2026-12-03",
+    "type": "single",
+    "description": "《巧克力小屋》的初音ミク演唱版，於 2026 年 12 月 3 日發行。",
+    "cover": "https://m.media-amazon.com/images/I/41mcm2as5DL.jpg",
+    "forceMain": true,
+    "platforms": [
+      { "label": "Amazon Music", "href": "https://music.amazon.com/albums/B0HT4KK119" }
+    ],
+    "credits": ["Misaka Sarina", "初音ミク", "SIACONE Music"],
+    "source": { "label": "Amazon Music", "id": "B0HT4KK119", "href": "https://music.amazon.com/albums/B0HT4KK119" }
+  },
+  {
+    "title": "雨 (Trans Day of Remembrance 2026 Special Song)",
+    "slug": "rain-2026-xin-hua",
+    "releaseDate": "2026-11-20",
+    "type": "single",
+    "description": "2026 年跨性別追悼日紀念曲。此發行收錄心華演唱版及純音樂版。",
+    "cover": "https://m.media-amazon.com/images/I/4116fIN1t9L.jpg",
+    "platforms": [
+      { "label": "Amazon Music", "href": "https://music.amazon.in/albums/B0HQ6921V2" },
+      { "label": "Amazon Music · 心華演唱版", "href": "https://music.amazon.in/tracks/B0HQ62QY1D" },
+      { "label": "Amazon Music · 純音樂版", "href": "https://music.amazon.in/tracks/B0HQ6GDW17" }
+    ],
+    "credits": ["Misaka Sarina", "心華", "SIACONE Music"],
+    "source": { "label": "Amazon Music", "id": "B0HQ6921V2", "href": "https://music.amazon.in/albums/B0HQ6921V2" }
+  },
+  {
+    "title": "雨 (Trans Day Of Remembrance 2026 Special Song, Miku Ver)",
+    "slug": "rain-2026-miku",
+    "releaseDate": "2026-11-20",
+    "type": "single",
+    "description": "2026 年跨性別追悼日紀念曲《雨》的初音ミク演唱版。",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/d0/4d/51d04dd8-49c1-bdb2-7ab1-6d93da8c399a/cover.jpg/600x600bb.jpg",
+    "platforms": [
+      { "label": "Apple Music", "href": "https://music.apple.com/us/album/6834295044" },
+      { "label": "Spotify", "href": "https://open.spotify.com/album/6ljLX7YdabclZBKhCIEQ4g" }
+    ],
+    "credits": ["Misaka Sarina", "初音ミク", "SIACONE Music"],
+    "source": { "label": "Apple Music", "id": "6834295044", "href": "https://music.apple.com/us/album/6834295044" }
+  }
+]
