@@ -26,8 +26,8 @@ export const friends: FriendLink[] = [
     note: 'Friend site'
   },
   {
-    name: 'Maplef',
-    href: 'https://maplef.top/',
+    name: '言言的杂物间',
+    href: 'https://soragoto.io/',
     note: 'Friend site'
   },
   {
