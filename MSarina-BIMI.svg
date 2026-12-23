@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 512 512">
+<title>Misaka Sarina</title>
+<desc>Pink-haired cat-eared girl wearing round glasses and a blue hoodie, being patted on the head.</desc>
+<rect width="512" height="512" fill="#FCE7EF"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<!-- Ears and outer hair -->
+<path d="M76 196Q36 112 46 22Q111 36 181 86L327 77Q412 48 489 29Q469 126 417 191L428 365Q456 407 433 434Q409 451 380 436L121 446Q87 448 73 429Q43 441 37 410Q18 388 45 332Q65 274 76 196Z" fill="#E994B9" stroke="#9B526D" stroke-width="5"/>
+<path d="M82 151Q55 82 59 37Q116 52 150 92Z" fill="#C86A92"/>
+<path d="M419 152Q455 83 473 47Q416 64 382 95Z" fill="#C86A92"/>
+<path d="M72 101L91 76L74 64Q112 58 131 89L110 107L124 114L96 133L97 119L78 135Z" fill="#FFF6F3" stroke="#E9C8D0" stroke-width="2"/>
+<path d="M440 101L422 77L440 68Q403 65 387 93L405 106L392 116L418 134L418 120L436 141Z" fill="#FFF6F3" stroke="#E9C8D0" stroke-width="2"/>
+<!-- Hood and neck -->
+<path d="M46 512Q50 465 81 439L148 413L196 417L316 418L356 413L431 440Q461 460 465 512Z" fill="#3898BC" stroke="#24647D" stroke-width="5"/>
+<path d="M81 439L130 426L189 494L170 512H84Q108 487 81 439ZM431 440L383 425L325 494L345 512H430Q407 482 431 440Z" fill="#51B1D0" stroke="#24647D" stroke-width="3"/>
+<path d="M144 423Q177 414 199 427L207 512H154Q131 462 144 423ZM368 423Q334 414 313 427L305 512H358Q382 462 368 423Z" fill="#34343F"/>
+<path d="M202 408L310 407L318 450Q309 479 325 512H186Q203 478 193 449Z" fill="#F4B79E" stroke="#A96567" stroke-width="3"/>
+<path d="M204 424Q257 450 308 424L309 441Q257 472 200 445Z" fill="#D68C82"/>
+<path d="M195 477Q225 479 253 511M317 477Q286 480 260 511" fill="none" stroke="#FFDEC7" stroke-width="7"/>
+<!-- Face -->
+<path d="M126 206Q130 145 193 119Q257 90 321 121Q381 145 391 206L383 308Q377 380 325 413Q280 442 256 443Q227 440 181 409Q135 377 125 312Z" fill="#FFF1DB" stroke="#A86369" stroke-width="4"/>
+<path d="M132 320Q147 354 172 371Q145 368 133 349Z" fill="#F3B8A6"/>
+<path d="M380 320Q365 354 340 371Q367 368 379 349Z" fill="#F3B8A6"/>
+<!-- Hair framing face -->
+<path d="M74 178Q100 112 157 89Q205 63 256 71Q332 65 376 100Q423 140 440 199Q458 253 437 334Q422 385 391 433Q362 466 330 464Q358 434 367 401Q397 353 398 289Q363 202 337 153L168 149Q132 221 114 293Q112 360 143 403Q176 440 166 468Q138 448 116 441Q83 416 77 381Q65 341 72 305Q43 358 69 393Q34 374 43 334Q54 288 59 254Z" fill="#F5A9C7" stroke="#A85C7A" stroke-width="4"/>
+<path d="M87 199Q113 131 145 117Q103 213 99 291Q92 349 123 405Q84 382 84 320Q77 265 87 199Z" fill="#FCD0DF"/>
+<path d="M420 202Q397 136 364 117Q404 214 412 294Q418 349 386 405Q428 381 427 320Q436 265 420 202Z" fill="#D67DA5"/>
+<path d="M110 331Q112 396 165 450Q161 424 137 395Z" fill="#E58BB1"/>
+<path d="M405 333Q400 399 349 451Q355 424 379 393Z" fill="#FCD0DF"/>
+<!-- Bangs -->
+<path d="M133 230Q137 132 190 84Q211 76 231 78Q190 110 170 158Q151 209 122 260Q123 244 133 230Z" fill="#FFC2D8" stroke="#B66C88" stroke-width="3"/>
+<path d="M182 85Q222 67 263 76Q243 124 240 173Q242 218 273 270Q235 270 204 234Q168 187 182 85Z" fill="#FBB8D2" stroke="#B66C88" stroke-width="3"/>
+<path d="M254 77Q284 71 309 85Q330 135 316 188Q300 246 268 267Q289 227 276 195Q264 156 254 77Z" fill="#F4AAC9" stroke="#B66C88" stroke-width="3"/>
+<path d="M304 84Q345 83 372 118Q390 158 399 257Q369 221 350 181Q337 143 304 84Z" fill="#FDBCD4" stroke="#B66C88" stroke-width="3"/>
+<path d="M202 109Q194 147 204 184Q200 132 222 95M270 105Q289 153 281 178" fill="none" stroke="#FFE4EC" stroke-width="9"/>
+<path d="M151 144L165 114M360 139L373 171" fill="none" stroke="#FFE2EC" stroke-width="7"/>
+<!-- Brows, eyes -->
+<path d="M136 211Q175 190 208 203M304 203Q337 190 374 211" fill="none" stroke="#B47B78" stroke-width="3"/>
+<path d="M140 265Q169 230 198 244Q218 252 224 282Q193 321 150 297Z" fill="#FFFFFF" stroke="#754B58" stroke-width="3"/>
+<path d="M288 282Q294 252 314 244Q343 230 372 265L362 297Q319 321 288 282Z" fill="#FFFFFF" stroke="#754B58" stroke-width="3"/>
+<ellipse cx="184" cy="274" rx="22" ry="33" fill="#87647F" stroke="#59445C" stroke-width="3"/>
+<ellipse cx="328" cy="274" rx="22" ry="33" fill="#87647F" stroke="#59445C" stroke-width="3"/>
+<ellipse cx="184" cy="284" rx="17" ry="20" fill="#C99EBF"/>
+<ellipse cx="328" cy="284" rx="17" ry="20" fill="#C99EBF"/>
+<ellipse cx="184" cy="267" rx="11" ry="18" fill="#44374F"/>
+<ellipse cx="328" cy="267" rx="11" ry="18" fill="#44374F"/>
+<circle cx="191" cy="254" r="7" fill="#FFFFFF"/>
+<circle cx="335" cy="254" r="7" fill="#FFFFFF"/>
+<circle cx="175" cy="292" r="3" fill="#F8DEEE"/>
+<circle cx="319" cy="292" r="3" fill="#F8DEEE"/>
+<!-- Face details -->
+<path d="M246 329Q255 333 259 328" fill="none" stroke="#AE7569" stroke-width="2"/>
+<path d="M222 364Q255 356 289 364Q283 394 255 400Q227 394 222 364Z" fill="#A95859" stroke="#874D52" stroke-width="3"/>
+<path d="M227 377Q256 368 284 377Q276 396 255 397Q236 392 227 377Z" fill="#F2A2A0"/>
+<path d="M148 326L154 334M159 323L165 333M170 323L176 332M336 323L342 332M347 323L353 333M358 326L364 334" fill="none" stroke="#EAB2A7" stroke-width="3"/>
+<!-- Round glasses -->
+<path d="M120 261Q123 228 168 225Q213 220 233 259Q251 279 239 310Q227 345 187 345Q146 346 130 313Q119 292 120 261Z" fill="none" stroke="#413840" stroke-width="7"/>
+<path d="M392 261Q389 228 344 225Q299 220 279 259Q261 279 273 310Q285 345 325 345Q366 346 382 313Q393 292 392 261Z" fill="none" stroke="#413840" stroke-width="7"/>
+<path d="M241 276Q256 264 271 276M120 269L110 266M392 269L402 266" fill="none" stroke="#413840" stroke-width="8"/>
+<!-- Hair clips -->
+<path d="M369 144L376 134L391 150L404 132L412 139L401 157L417 173L410 180L394 165L381 183L374 176L386 157Z" fill="#FFF8F0" stroke="#805866" stroke-width="3"/>
+<path d="M376 207L406 191L411 200L380 217Z" fill="#FFF8F0" stroke="#805866" stroke-width="3"/>
+<!-- Hand pat on head -->
+<path d="M102 0H512V65Q462 89 407 100Q356 112 315 103Q284 96 246 78Q215 64 169 59Q141 58 136 46Q130 31 149 23L177 14Z" fill="#FFDABB" stroke="#AF7B6F" stroke-width="4"/>
+<path d="M146 49Q181 50 214 58Q252 66 290 84Q345 109 401 96Q456 83 512 60V83Q461 106 410 116Q353 127 300 105Q264 89 226 74Q192 63 160 62Z" fill="#E8A48F"/>
+<path d="M151 33Q143 44 156 48Q168 53 182 52" fill="none" stroke="#C28C7A" stroke-width="3"/>
+<path d="M194 8Q244 0 286 8L345 21" fill="none" stroke="#C28C7A" stroke-width="3"/>
+</g>
+</svg>
