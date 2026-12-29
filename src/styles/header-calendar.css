@@ -1,0 +1,112 @@
+/* The middle header slot stays between the brand and navigation on all sizes. */
+.header > .brand {
+  flex: 0 0 46px;
+}
+.header > .header-actions {
+  min-width: 0;
+}
+.header-calendar {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  justify-content: start;
+  gap: 14px;
+  flex: 1 0 auto;
+  min-width: 0;
+  padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.header-calendar-dates {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.header-calendar-date {
+  display: grid;
+  grid-template-columns: 1.7em max-content;
+  gap: 5px;
+  align-items: baseline;
+  white-space: nowrap;
+  font-size: .8rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.header-calendar-kind {
+  color: var(--accent-2);
+  font-size: .72em;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.header-calendar-time {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  gap: 2px;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--line);
+  white-space: nowrap;
+}
+.header-calendar-time time {
+  color: var(--accent);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 850;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.header-calendar-time span {
+  color: var(--muted);
+  font-size: .59rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+:root[data-theme='light'] .header-calendar-date time,
+:root[data-theme='light'] .header-calendar-time time {
+  /* The site uses a global time-element colour override in Cute mode. */
+  color: #963e6f !important;
+}
+@media (max-width: 820px) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .header-calendar {
+    gap: 10px;
+    padding: 0;
+  }
+  .header-calendar-date {
+    gap: 3px;
+    font-size: .7rem;
+  }
+  .header-calendar-time {
+    padding-inline-start: 10px;
+  }
+  .header-calendar-time time {
+    font-size: 1.18rem;
+  }
+}
+@media (max-width: 430px) {
+  .header {
+    gap: 8px;
+  }
+  .header-calendar {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .header-calendar-dates {
+    gap: 1px;
+  }
+  .header-calendar-date {
+    font-size: .66rem;
+  }
+  .header-calendar-time {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .header-calendar-time time {
+    font-size: .94rem;
+  }
+}

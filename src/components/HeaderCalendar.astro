@@ -1,0 +1,91 @@
+<div class="header-calendar" data-header-clock aria-label="Carter and Gregorian dates, UTC+8">
+  <div class="header-calendar-dates">
+    <div class="header-calendar-date">
+      <span class="header-calendar-kind">CC</span>
+      <span data-clock-cc title="Carter calendar from ADCarter">--/--/--/--</span>
+    </div>
+    <div class="header-calendar-date">
+      <span class="header-calendar-kind">AD</span>
+      <time data-clock-ad>--/--/--</time>
+    </div>
+  </div>
+  <div class="header-calendar-time">
+    <time data-clock-time>--:--:--</time>
+    <span>UTC+8</span>
+  </div>
+</div>
+
+<script>
+  import { CALENDAR_API, CALENDAR_TIME_ZONE, clockSnapshot, formatCarterDate } from '../utils/header-calendar';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-header-clock]')) {
+    const ad = root.querySelector<HTMLTimeElement>('[data-clock-ad]');
+    const cc = root.querySelector<HTMLElement>('[data-clock-cc]');
+    const time = root.querySelector<HTMLTimeElement>('[data-clock-time]');
+    if (!ad || !cc || !time) continue;
+
+    let currentDate = '';
+    let loaded = false;
+    let nextRetry = 0;
+    let activeRequest: AbortController | null = null;
+
+    async function refreshCarter(date: string) {
+      const controller = new AbortController();
+      activeRequest = controller;
+      nextRetry = Date.now() + 60_000;
+      const timeout = window.setTimeout(() => controller.abort(), 10_000);
+      try {
+        const options = { signal: controller.signal, cache: 'no-store' as const };
+        const response = await fetch(`${CALENDAR_API}/today?tz=${encodeURIComponent(CALENDAR_TIME_ZONE)}`, options);
+        if (!response.ok) throw new Error('Calendar API unavailable');
+        let payload: unknown = await response.json();
+        let result = formatCarterDate(payload, date);
+        // If the request crossed midnight or the API's clock differs from the browser,
+        // explicitly request the date used by the clock so both calendars match.
+        if (!result) {
+          const exact = await fetch(`${CALENDAR_API}/ad?date=${encodeURIComponent(date)}`, options);
+          if (!exact.ok) throw new Error('Carter date unavailable');
+          payload = await exact.json();
+          result = formatCarterDate(payload, date);
+        }
+        if (!result) throw new Error('Invalid Carter date');
+        if (date !== currentDate || controller.signal.aborted) return;
+        cc!.textContent = result;
+        cc!.title = 'Carter calendar from ADCarter';
+        loaded = true;
+      } catch {
+        if (date === currentDate && activeRequest === controller) {
+          cc!.title = 'Carter calendar temporarily unavailable; retrying automatically';
+        }
+      } finally {
+        window.clearTimeout(timeout);
+        if (activeRequest === controller) activeRequest = null;
+      }
+    }
+
+    function tick() {
+      const now = clockSnapshot();
+      ad!.textContent = now.ad;
+      ad!.dateTime = now.date;
+      time!.textContent = now.time;
+      time!.dateTime = `${now.date}T${now.time}+08:00`;
+
+      if (now.date !== currentDate) {
+        currentDate = now.date;
+        activeRequest?.abort();
+        activeRequest = null;
+        loaded = false;
+        nextRetry = 0;
+        cc!.textContent = '--/--/--/--';
+        cc!.title = 'Loading Carter calendar from ADCarter';
+      }
+      if (!loaded && !activeRequest && Date.now() >= nextRetry) void refreshCarter(now.date);
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) tick();
+    });
+  }
+</script>
