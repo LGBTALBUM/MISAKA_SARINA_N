@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import '../styles/mobile-header.css';
 import '../styles/theme-fixes.css';
+import '../styles/header-calendar.css';
+import HeaderCalendar from '../components/HeaderCalendar.astro';
 import { site, nav } from '../data/content';
 const {
   title = site.title,
@@ -78,6 +80,7 @@ const navKeys = ['brandNav.home', 'brandNav.music', 'brandNav.archive', 'brandNa
       <a class="brand" href={withBase('/')} aria-label="Misaka Sarina home">
         <img src={withBase('/MSarina.svg')} alt="" />
       </a>
+      <HeaderCalendar />
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
         <span>Menu</span>
         <span aria-hidden="true"></span>
