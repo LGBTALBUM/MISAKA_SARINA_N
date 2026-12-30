@@ -1,5 +1,191 @@
 [
   {
+    "title": "今夜我們相聚",
+    "slug": "we-meet-tonight-miku",
+    "releaseDate": "2026-12-25",
+    "type": "single",
+    "description": "《今夜我們相聚》的初音ミク演唱版，收錄演唱版及純音樂版，兩曲皆為 2:03。",
+    "cover": "https://m.media-amazon.com/images/I/313tcIuXczL._SX354_SY354_BL0_QL100_.jpg",
+    "forceMain": true,
+    "platforms": [
+      {
+        "label": "Spotify",
+        "href": "https://open.spotify.com/album/0A3aPuXCMisECdlsXxk9NJ"
+      },
+      {
+        "label": "Amazon Music",
+        "href": "https://music.amazon.com.au/albums/B0HVC1GN92"
+      },
+      {
+        "label": "Amazon Music · 初音ミク演唱版",
+        "href": "https://music.amazon.com.au/tracks/B0HVBZNVBM"
+      },
+      {
+        "label": "Amazon Music · 純音樂版",
+        "href": "https://music.amazon.com.au/tracks/B0HVBWR21J"
+      }
+    ],
+    "credits": [
+      "Misaka Sarina",
+      "初音ミク",
+      "SIACONE Music"
+    ],
+    "source": {
+      "label": "Amazon Music",
+      "id": "B0HVC1GN92",
+      "href": "https://music.amazon.com.au/albums/B0HVC1GN92"
+    }
+  },
+  {
+    "title": "今夜我們相聚 (Xinhua Ver)",
+    "slug": "we-meet-tonight-xin-hua",
+    "releaseDate": "2026-12-25",
+    "type": "single",
+    "description": "《今夜我們相聚》的心華演唱版，單曲長度 2:03。",
+    "cover": "https://m.media-amazon.com/images/I/31lMrlURE-L._SX472_SY472_BL0_QL100_.jpg",
+    "forceSecondary": true,
+    "platforms": [
+      {
+        "label": "Amazon Music",
+        "href": "https://music.amazon.com.au/albums/B0HVHVRWY2"
+      },
+      {
+        "label": "Amazon Music · 心華演唱版",
+        "href": "https://music.amazon.ca/tracks/B0HVHGD846"
+      }
+    ],
+    "credits": [
+      "Misaka Sarina",
+      "心華",
+      "SIACONE Music"
+    ],
+    "source": {
+      "label": "Amazon Music",
+      "id": "B0HVHVRWY2",
+      "href": "https://music.amazon.com.au/albums/B0HVHVRWY2"
+    }
+  },
+  {
+    "title": "今夜我們相聚",
+    "slug": "we-meet-tonight",
+    "releaseDate": "2026-12-24",
+    "type": "single",
+    "description": "Misaka Sarina 名義發行的《今夜我們相聚》，單曲長度 2:03。",
+    "cover": "https://m.media-amazon.com/images/I/31W7QivKepL._SX354_SY354_BL0_QL100_.jpg",
+    "platforms": [
+      {
+        "label": "Amazon Music",
+        "href": "https://music.amazon.com.au/albums/B0HWGCQW2G"
+      },
+      {
+        "label": "Amazon Music · 單曲",
+        "href": "https://music.amazon.com.au/tracks/B0HWGNFQM2"
+      }
+    ],
+    "credits": [
+      "Misaka Sarina",
+      "SIACONE Music"
+    ],
+    "source": {
+      "label": "Amazon Music",
+      "id": "B0HWGCQW2G",
+      "href": "https://music.amazon.com.au/albums/B0HWGCQW2G"
+    }
+  },
+  {
+    "title": "天下第一可愛鴨 (Miku Ver)",
+    "slug": "cutest-duck-miku",
+    "releaseDate": "2026-12-16",
+    "type": "single",
+    "description": "《天下第一可愛鴨》的初音ミク演唱版。",
+    "cover": "https://m.media-amazon.com/images/I/41Gqr5CKGKL._SX354_SY354_BL0_QL100_.jpg",
+    "forceMain": true,
+    "platforms": [
+      {
+        "label": "Spotify",
+        "href": "https://open.spotify.com/album/49yUZ86Z5LOimHDIE2Mu6t"
+      },
+      {
+        "label": "Amazon Music",
+        "href": "https://music.amazon.com.au/albums/B0HVZYJVWV"
+      },
+      {
+        "label": "Amazon Music · 初音ミク演唱版",
+        "href": "https://music.amazon.com.au/tracks/B0HW116BBX"
+      }
+    ],
+    "credits": [
+      "Misaka Sarina",
+      "初音ミク",
+      "SIACONE Music"
+    ],
+    "source": {
+      "label": "Amazon Music",
+      "id": "B0HVZYJVWV",
+      "href": "https://music.amazon.com.au/albums/B0HVZYJVWV"
+    }
+  },
+  {
+    "title": "天下第一可愛鴨 (Xinhua Ver)",
+    "slug": "cutest-duck-xin-hua",
+    "releaseDate": "2026-12-16",
+    "type": "single",
+    "description": "《天下第一可愛鴨》的心華演唱版，單曲長度 3:41。",
+    "cover": "https://m.media-amazon.com/images/I/41LpFzy69qL._SX354_SY354_BL0_QL100_.jpg",
+    "forceSecondary": true,
+    "platforms": [
+      {
+        "label": "Amazon Music",
+        "href": "https://music.amazon.com.au/albums/B0HW13SDJG"
+      },
+      {
+        "label": "Amazon Music · 心華演唱版",
+        "href": "https://music.amazon.com.au/tracks/B0HVZZNCRM"
+      }
+    ],
+    "credits": [
+      "Misaka Sarina",
+      "心華",
+      "SIACONE Music"
+    ],
+    "source": {
+      "label": "Amazon Music",
+      "id": "B0HW13SDJG",
+      "href": "https://music.amazon.com.au/albums/B0HW13SDJG"
+    }
+  },
+  {
+    "title": "天下第一可愛鴨",
+    "slug": "cutest-duck",
+    "releaseDate": "2026-12-16",
+    "type": "single",
+    "description": "Misaka Sarina 名義發行的《天下第一可愛鴨》，包含單曲及純音樂版，兩曲皆為 3:41。",
+    "cover": "https://m.media-amazon.com/images/I/31%2BW%2Bwhoa8L._SX354_SY354_BL0_QL100_.jpg",
+    "platforms": [
+      {
+        "label": "Amazon Music",
+        "href": "https://music.amazon.com.au/albums/B0HVZPWF8T"
+      },
+      {
+        "label": "Amazon Music · 單曲",
+        "href": "https://music.amazon.com.au/tracks/B0HVZMLTX4"
+      },
+      {
+        "label": "Amazon Music · 純音樂版",
+        "href": "https://music.amazon.com.au/tracks/B0HVZMFMBM"
+      }
+    ],
+    "credits": [
+      "Misaka Sarina",
+      "SIACONE Music"
+    ],
+    "source": {
+      "label": "Amazon Music",
+      "id": "B0HVZPWF8T",
+      "href": "https://music.amazon.com.au/albums/B0HVZPWF8T"
+    }
+  },
+  {
     "title": "巧克力小屋 (Miku Ver)",
     "slug": "chocolate-house-miku",
     "releaseDate": "2026-12-03",
