@@ -112,3 +112,26 @@ test('Hey EP and MS:24-25 preserve released numbering without dead lyrics links'
   assert.match(read('dist/music/lyrics/hey-i-am-back/index.html'), /\/music\/lyrics\/#hey-im-back/);
   assert.match(read('dist/music/lyrics/mango-by-my-feet/index.html'), /\/music\/lyrics\/#ms24-25/);
 });
+
+test('recent releases share their author-provided lyrics without changing the archived IDs', () => {
+  const mappings = {
+    'cutest-duck': ['cutest-duck', 'cutest-duck-miku', 'cutest-duck-xin-hua'],
+    'we-meet-tonight': ['we-meet-tonight', 'we-meet-tonight-miku', 'we-meet-tonight-xin-hua'],
+    'chocolate-house': ['chocolate-house-miku'],
+    'rain': ['rain-2026-miku', 'rain-2026-xin-hua']
+  };
+  for (const [id, slugs] of Object.entries(mappings)) {
+    for (const slug of slugs) {
+      assert.ok(read(`dist/music/${slug}/index.html`).includes(`href="/music/lyrics/${id}/"`), slug);
+    }
+  }
+  const meet = entries.find((entry) => entry.id === 'we-meet-tonight');
+  assert.equal(meet.title, '今夜我們相聚');
+  assert.ok(meet.aliases.includes('今夜我們相遇'));
+  const cantonese = entries.find((entry) => entry.id === 'midnight-whispers-cantonese');
+  assert.equal(cantonese.language, 'yue-Hant');
+  assert.ok(cantonese.releaseSlugsOnly);
+  assert.ok(cantonese.related.includes('whispers-in-the-midnight'));
+  assert.equal(entries.find((entry) => entry.id === 'a-world-that-likes-children').status, 'complete');
+  assert.doesNotMatch(read('dist/music/whispers-in-the-midnight-2/index.html'), /\/music\/lyrics\/midnight-whispers-cantonese\//);
+});
