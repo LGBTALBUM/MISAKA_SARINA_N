@@ -259,11 +259,33 @@ const currentPlay = pickPlay(currentRelease, true);
     .archive-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 780px) {
-    .section-heading { align-items: flex-start; flex-direction: column; }
-    .discovery-card,.current-release { grid-template-columns: 1fr; }
-    .song-cover { max-width: 240px; }
-    .current-cover { max-width: 300px; }
-    .support-strip { grid-template-columns: 1fr; }
+    /* The single-column homepage has its own visual axis, while prose stays readable. */
+    .hero-copy,.hero-signal,.section-heading,.song-copy,.current-release,.current-video,.route-card,.about-sarina,.stay-card,.support-strip { text-align: center; }
+    h1 { font-size: clamp(3.35rem,13vw,5rem); line-height: 1.02; letter-spacing: -.075em; text-wrap: balance; }
+    .tagline { margin-inline: auto; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+    .hero-copy .copy { margin-inline: auto; text-align: start; }
+    .hero-signal { justify-items: center; }
+    .orb { max-width: 100%; }
+    .hero-actions,.song-copy .button-row,.current-release .button-row { justify-content: center; }
+
+    .section-heading { align-items: center; flex-direction: column; gap: 16px; }
+    .section-heading > div { width: 100%; }
+    .section-heading h2,.about-sarina h2,.stay-card h2,.support-strip h2 { font-size: clamp(1.95rem,6vw,2.7rem); line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
+    .section-heading > p { max-width: 100%; text-align: start; }
+
+    .discovery-card,.current-release { grid-template-columns: minmax(0,1fr); }
+    .song-cover,.current-cover { justify-self: center; }
+    .song-cover { width: min(100%,240px); }
+    .current-cover { width: min(100%,300px); }
+    .song-copy h3,.current-release h3 { line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
+    .song-copy > p,.current-release > div > p:not(.eyebrow),.route-card p,.about-sarina > p:not(.eyebrow),.stay-card > p:not(.eyebrow),.support-strip p:not(.eyebrow) { text-align: start; }
+
+    .route-card { min-height: 0; }
+    .route-card h3 { margin: 0; line-height: 1.18; letter-spacing: -.035em; text-wrap: balance; }
+    .about-sarina,.stay-card { min-height: 0; align-items: center; }
+    .about-sarina .button,.stay-card .button { margin-top: 12px; }
+    .support-strip { grid-template-columns: minmax(0,1fr); }
+    .support-strip > .button { justify-self: center; }
   }
   @media (max-width: 560px) {
     .meta-notice { grid-template-columns: 1fr; }
